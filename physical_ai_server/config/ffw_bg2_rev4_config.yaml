@@ -14,27 +14,14 @@ physical_ai_server:
 
       joint_topic_list:
         - follower:/joint_states
-        - leader_left:/leader/joint_trajectory_command_broadcaster_left/joint_trajectory
-        - leader_right:/leader/joint_trajectory_command_broadcaster_right/joint_trajectory
         - leader_head:/leader/joystick_controller_left/joint_trajectory
         - leader_lift:/leader/joystick_controller_right/joint_trajectory
 
       joint_list:
-        - leader_left
-        - leader_right
         - leader_head
         - leader_lift
 
       joint_order:
-        leader_left:
-          - arm_l_joint1
-          - arm_l_joint2
-          - arm_l_joint3
-          - arm_l_joint4
-          - arm_l_joint5
-          - arm_l_joint6
-          - arm_l_joint7
-          - gripper_l_joint1
         leader_right:
           - arm_r_joint1
           - arm_r_joint2

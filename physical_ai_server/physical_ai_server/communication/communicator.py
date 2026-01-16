@@ -358,6 +358,10 @@ class Communicator:
             self.leader_topic_msgs[key] = None
         self.node.get_logger().info('Cleared latest data from communicator')
 
+    def get_leader_topic_status(self) -> Dict[str, Any]:
+        """Return the current status of all leader topics for diagnostics."""
+        return dict(self.leader_topic_msgs)
+
     def publish_action(self, joint_msg_datas: Dict[str, Any]):
         for name, joint_msg in joint_msg_datas.items():
             self.joint_publishers[name].publish(joint_msg)

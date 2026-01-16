@@ -451,10 +451,20 @@ class PhysicalAIServer(Node):
 
         elif leader_msgs is None:
             if time.perf_counter() - self.start_recording_time > self.DEFAULT_TOPIC_TIMEOUT:
-                error_msg = 'Leader data not received within timeout period'
+                # Get diagnostic info about which topics are missing
+                all_leader_data = self.communicator.get_leader_topic_status()
+                missing_topics = [name for name, msg in all_leader_data.items() if msg is None]
+                available_topics = [name for name, msg in all_leader_data.items() if msg is not None]
+                error_msg = (f'Leader data not received within timeout period. '
+                            f'Missing topics: {missing_topics}, '
+                            f'Available topics: {available_topics}. '
+                            f'Please ensure you are actively controlling the robot when pressing Start.')
                 self.get_logger().error(error_msg)
             else:
-                self.get_logger().info('Waiting for leader data...')
+                # Show which topics we're still waiting for (throttled)
+                all_leader_data = self.communicator.get_leader_topic_status()
+                missing_topics = [name for name, msg in all_leader_data.items() if msg is None]
+                self.get_logger().info(f'Waiting for leader data from: {missing_topics}...')
                 return
 
         try:
