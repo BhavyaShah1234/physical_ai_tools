@@ -1,0 +1,1 @@
+Remove `pretrained_path` field from `pretrained_model/config.json` to correctly infer ACT policy.
