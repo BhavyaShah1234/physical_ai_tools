@@ -69,7 +69,7 @@ class DataConverter:
             ))
 
             ordered_positions = [
-                joint_pos_map[name]
+                joint_pos_map.get(name, 0.0)
                 for name in joint_order
             ]
             if target_format == 'numpy':
@@ -93,8 +93,8 @@ class DataConverter:
                 msg.position
             ))
             ordered_positions = [
-                joint_pos_map[name]
-                for name in joint_order if name in joint_pos_map
+                joint_pos_map.get(name, 0.0)
+                for name in joint_order
             ]
             if target_format == 'numpy':
                 return np.array(ordered_positions, dtype=np.float32)
